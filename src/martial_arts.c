@@ -366,8 +366,8 @@ static void popup_paint(HDC dc)
     fill_round(dc, 12, 12, 72, 72, 16, RGB(0x2c, 0x2c, 0x33), RGB(0x3d, 0x3d, 0x45));
     draw_cup(dc, 42, 42, 44, grade_color(grade));
     if (g_pop_id == ID_INFO) {
-        swprintf_s(l1, 128, L"Martial Arts v%s \x2014 trophies restored", MA_VERSION);
-        swprintf_s(l2, 160, L"%d / %d earned  \x00B7  Ctrl+Alt+M for the list", unlocked_count(), ACH_COUNT);
+        swprintf_s(l1, 128, L"Martial Arts v%s  \x00B7  Mirror's Edge", MA_VERSION);
+        swprintf_s(l2, 160, L"%d / %d trophies  \x00B7  Ctrl+Alt+M for the list", unlocked_count(), ACH_COUNT);
         text_at(dc, l1, 88, 14, POP_W - 100, 24, g_f10, RGB(0xcf, 0xcf, 0xd4));
         text_at(dc, l2, 88, 42, POP_W - 100, 26, g_f10, RGB(0xff, 0xff, 0xff));
         return;

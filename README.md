@@ -36,7 +36,7 @@ One file. Drag `dinput8.dll` into the game's `Binaries` folder, play, and earn t
 4. Start the game the way you normally do.
 
 A few seconds after the main menu appears you'll see a small popup:
-*"Martial Arts v1.1.0 — trophies restored · N / 44 earned · Ctrl+Alt+M for the list"*.
+*"Martial Arts v1.1.0 · Mirror's Edge — N / 44 trophies · Ctrl+Alt+M for the list"*.
 That means the hook is active. Nothing else to install: no Python, no launcher, no overlay app.
 
 > If you play in exclusive fullscreen, Windows may draw the popups behind the game.
