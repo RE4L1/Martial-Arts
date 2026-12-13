@@ -1,8 +1,8 @@
 /* Generated from tools/achievements.json - do not edit by hand. */
 /* Ids and codes match TdGame/Config/DefaultAchievements.ini ([Tp.TpAchievementManager] AchievementBindings). */
-typedef struct { int id; const char *code; const wchar_t *name; const wchar_t *desc; char grade; } MeAchievement;
-#define ME_ACH_COUNT 44
-static const MeAchievement ME_ACH[ME_ACH_COUNT] = {
+typedef struct { int id; const char *code; const wchar_t *name; const wchar_t *desc; char grade; } Achievement;
+#define ACH_COUNT 44
+static const Achievement ACH_TABLE[ACH_COUNT] = {
     { 11, "Complete_Tutorial", L"Training Complete", L"Complete the tutorial.", 'b' },
     {  1, "Level_1_Complete", L"Chapter 1 Complete", L"Complete chapter 1.", 'b' },
     {  2, "Level_2_Complete", L"Chapter 2 Complete", L"Complete chapter 2.", 'b' },

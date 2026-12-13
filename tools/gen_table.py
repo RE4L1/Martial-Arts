@@ -11,8 +11,8 @@ A = json.load(open(os.path.join(ROOT, 'tools', 'achievements.json'), encoding='u
 esc = lambda s: s.replace('\\', '\\\\').replace('"', '\\"')
 out = ['/* Generated from tools/achievements.json - do not edit by hand. */',
        '/* Ids and codes match TdGame/Config/DefaultAchievements.ini ([Tp.TpAchievementManager] AchievementBindings). */',
-       'typedef struct { int id; const char *code; const wchar_t *name; const wchar_t *desc; char grade; } MeAchievement;',
-       '#define ME_ACH_COUNT %d' % len(A), 'static const MeAchievement ME_ACH[ME_ACH_COUNT] = {']
+       'typedef struct { int id; const char *code; const wchar_t *name; const wchar_t *desc; char grade; } Achievement;',
+       '#define ACH_COUNT %d' % len(A), 'static const Achievement ACH_TABLE[ACH_COUNT] = {']
 for a in A:
     out.append('    { %2d, "%s", L"%s", L"%s", \'%s\' },' % (a['id'], a['code'], esc(a['name']), esc(a['desc']), a['grade'][0]))
 out.append('};')

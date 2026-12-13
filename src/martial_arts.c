@@ -1,5 +1,5 @@
 /*
- * ME-ACH-RESTORE - restores Mirror's Edge (2009, PC) achievements, offline and local.
+ * Martial Arts - restores Mirror's Edge (2009, PC) achievements, offline and local.
  *
  * Built as dinput8.dll. Drop it next to MirrorsEdge.exe (the Binaries folder).
  *
@@ -16,10 +16,10 @@
  *     on any other exe nothing is patched.
  *  3. Local record: every award is appended to
  *         Documents\EA Games\Mirror's Edge\TdGame\LocalAchievements.txt
- *  4. Popups: a PS4-style "You've earned a trophy." popup with a chime, a
+ *  4. Popups: a "You've earned a trophy." popup with a chime, a
  *     platinum popup when all are earned, and a list window on Ctrl+Alt+M.
  *
- * Optional settings: ME-ACH-RESTORE.ini next to the DLL (see README).
+ * Optional settings: MartialArts.ini next to the DLL (see README).
  */
 #define WIN32_LEAN_AND_MEAN
 #define _CRT_SECURE_NO_WARNINGS
@@ -31,7 +31,7 @@
 #include <stdlib.h>
 #include "achievements_table.h"
 
-#define ME_VERSION L"1.0.0"
+#define MA_VERSION L"1.1.0"
 
 /* ======================================================================
  * dinput8 forwarding
@@ -93,17 +93,17 @@ static HANDLE g_ui_ready;
 #define ID_INFO       (-1)
 #define ID_PLATINUM   (-2)
 
-static const MeAchievement *find_ach(int id)
+static const Achievement *find_ach(int id)
 {
     int i;
-    for (i = 0; i < ME_ACH_COUNT; i++) if (ME_ACH[i].id == id) return &ME_ACH[i];
+    for (i = 0; i < ACH_COUNT; i++) if (ACH_TABLE[i].id == id) return &ACH_TABLE[i];
     return NULL;
 }
 
 static int unlocked_count(void)
 {
     int i, n = 0;
-    for (i = 0; i < ME_ACH_COUNT; i++) if (g_unlocked[ME_ACH[i].id]) n++;
+    for (i = 0; i < ACH_COUNT; i++) if (g_unlocked[ACH_TABLE[i].id]) n++;
     return n;
 }
 
@@ -114,7 +114,7 @@ static void init_paths(void)
     slash = wcsrchr(g_dir, L'\\');
     if (slash) *slash = 0;
 
-    swprintf_s(ini, MAX_PATH, L"%s\\ME-ACH-RESTORE.ini", g_dir);
+    swprintf_s(ini, MAX_PATH, L"%s\\MartialArts.ini", g_dir);
     g_opt_popups  = GetPrivateProfileIntW(L"Popups", L"Enabled", 1, ini);
     g_opt_sound   = GetPrivateProfileIntW(L"Popups", L"Sound", 1, ini);
     g_opt_seconds = GetPrivateProfileIntW(L"Popups", L"Seconds", 5, ini);
@@ -195,7 +195,7 @@ void __cdecl RecordAward(FAchBind *a)
         id = a->Id;
         if (id > 0 && id < 64 && InterlockedExchange(&g_unlocked[id], 1) == 0 && g_ui_tid) {
             PostThreadMessageW(g_ui_tid, WM_ME_AWARD, (WPARAM)id, 0);
-            if (unlocked_count() == ME_ACH_COUNT)
+            if (unlocked_count() == ACH_COUNT)
                 PostThreadMessageW(g_ui_tid, WM_ME_AWARD, (WPARAM)ID_PLATINUM, 0);
         }
     } __except (EXCEPTION_EXECUTE_HANDLER) {
@@ -353,7 +353,7 @@ static void show_next_popup(void);
 
 static void popup_paint(HDC dc)
 {
-    const MeAchievement *a = g_pop_id > 0 ? find_ach(g_pop_id) : NULL;
+    const Achievement *a = g_pop_id > 0 ? find_ach(g_pop_id) : NULL;
     char grade = g_pop_id == ID_PLATINUM ? 'p' : g_pop_id == ID_INFO ? 'i' : (a ? a->grade : 'b');
     wchar_t l1[128], l2[160];
     RECT all = { 0, 0, POP_W, POP_H };
@@ -366,8 +366,8 @@ static void popup_paint(HDC dc)
     fill_round(dc, 12, 12, 72, 72, 16, RGB(0x2c, 0x2c, 0x33), RGB(0x3d, 0x3d, 0x45));
     draw_cup(dc, 42, 42, 44, grade_color(grade));
     if (g_pop_id == ID_INFO) {
-        swprintf_s(l1, 128, L"Mirror's Edge trophies restored (v%s)", ME_VERSION);
-        swprintf_s(l2, 160, L"%d / %d earned  \x00B7  Ctrl+Alt+M for the list", unlocked_count(), ME_ACH_COUNT);
+        swprintf_s(l1, 128, L"Martial Arts v%s \x2014 trophies restored", MA_VERSION);
+        swprintf_s(l2, 160, L"%d / %d earned  \x00B7  Ctrl+Alt+M for the list", unlocked_count(), ACH_COUNT);
         text_at(dc, l1, 88, 14, POP_W - 100, 24, g_f10, RGB(0xcf, 0xcf, 0xd4));
         text_at(dc, l2, 88, 42, POP_W - 100, 26, g_f10, RGB(0xff, 0xff, 0xff));
         return;
@@ -424,7 +424,7 @@ static void show_next_popup(void)
     g_qhead = (g_qhead + 1) % 128;
     g_pop_frame = 0;
     g_pop = CreateWindowExW(WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TRANSPARENT,
-                            L"MeAchPopup", L"", WS_POPUP, -POP_W, g_opt_y, POP_W, POP_H, NULL, NULL, g_self, NULL);
+                            L"MartialArtsPopup", L"", WS_POPUP, -POP_W, g_opt_y, POP_W, POP_H, NULL, NULL, g_self, NULL);
     if (!g_pop) return;
     SetWindowRgn(g_pop, CreateRoundRectRgn(0, 0, POP_W + 1, POP_H + 1, 28, 28), FALSE);
     SetLayeredWindowAttributes(g_pop, 0, 0, LWA_ALPHA);
@@ -459,7 +459,7 @@ static void list_paint(HWND h, HDC out)
     HGDIOBJ old;
     HBRUSH bg;
     wchar_t s[160];
-    int i, y, total = ME_ACH_COUNT * ROW_H + 90, maxs;
+    int i, y, total = ACH_COUNT * ROW_H + 90, maxs;
     GetClientRect(h, &rc);
     maxs = total - rc.bottom; if (maxs < 0) maxs = 0;
     if (g_scroll > maxs) g_scroll = maxs;
@@ -471,7 +471,7 @@ static void list_paint(HWND h, HDC out)
     FillRect(dc, &rc, bg);
     DeleteObject(bg);
     y = 10 - g_scroll;
-    swprintf_s(s, 160, L"%d / %d trophies", unlocked_count(), ME_ACH_COUNT);
+    swprintf_s(s, 160, L"%d / %d trophies", unlocked_count(), ACH_COUNT);
     text_at(dc, s, 14, y, rc.right - 28, 30, g_f14b, RGB(0xe8, 0xe8, 0xec));
     {
         wchar_t st[200];
@@ -480,8 +480,8 @@ static void list_paint(HWND h, HDC out)
     }
     text_at(dc, s, 14, y + 32, rc.right - 28, 20, g_f9, RGB(0x9a, 0x9c, 0xa5));
     y += 64;
-    for (i = 0; i < ME_ACH_COUNT; i++, y += ROW_H) {
-        const MeAchievement *a = &ME_ACH[i];
+    for (i = 0; i < ACH_COUNT; i++, y += ROW_H) {
+        const Achievement *a = &ACH_TABLE[i];
         int on = g_unlocked[a->id] != 0;
         if (y + ROW_H < 0 || y > rc.bottom) continue;
         fill_round(dc, 10, y, rc.right - 10, y + ROW_H - 4, 10, RGB(0x1c, 0x1d, 0x21), RGB(0x1c, 0x1d, 0x21));
@@ -526,7 +526,7 @@ static void toggle_list(void)
     if (!g_list) {
         RECT r = { 0, 0, LIST_W, LIST_H };
         AdjustWindowRectEx(&r, WS_CAPTION | WS_SYSMENU, FALSE, WS_EX_TOPMOST | WS_EX_TOOLWINDOW);
-        g_list = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW, L"MeAchList", L"Mirror's Edge \x2014 Trophies",
+        g_list = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW, L"MartialArtsList", L"Martial Arts \x2014 Mirror's Edge Trophies",
                                  WS_CAPTION | WS_SYSMENU, 40, 40, r.right - r.left, r.bottom - r.top, NULL, NULL, g_self, NULL);
     }
     if (!g_list) return;
@@ -549,10 +549,10 @@ static DWORD WINAPI ui_thread(LPVOID unused)
     (void)unused;
     PeekMessageW(&msg, NULL, WM_USER, WM_USER, PM_NOREMOVE);   /* create the queue */
     ZeroMemory(&wc, sizeof wc);
-    wc.lpfnWndProc = popup_proc; wc.hInstance = g_self; wc.lpszClassName = L"MeAchPopup";
+    wc.lpfnWndProc = popup_proc; wc.hInstance = g_self; wc.lpszClassName = L"MartialArtsPopup";
     wc.hCursor = LoadCursor(NULL, IDC_ARROW);
     RegisterClassW(&wc);
-    wc.lpfnWndProc = list_proc; wc.lpszClassName = L"MeAchList";
+    wc.lpfnWndProc = list_proc; wc.lpszClassName = L"MartialArtsList";
     RegisterClassW(&wc);
     g_f9 = make_font(12, FW_NORMAL);
     g_f10 = make_font(14, FW_NORMAL);

@@ -1,6 +1,6 @@
-# ME-ACH-RESTORE
+# Martial Arts
 
-**Restores the built-in achievements of Mirror's Edge (2009, PC) — offline, locally, with PS4-style trophy popups.**
+**Restores the built-in achievements of Mirror's Edge (2009, PC) — offline, locally, with trophy popups.**
 
 One file. Drag `dinput8.dll` into the game's `Binaries` folder, play, and earn trophies again.
 
@@ -36,7 +36,7 @@ One file. Drag `dinput8.dll` into the game's `Binaries` folder, play, and earn t
 4. Start the game the way you normally do.
 
 A few seconds after the main menu appears you'll see a small popup:
-*"Mirror's Edge trophies restored — N / 44 earned · Ctrl+Alt+M for the list"*.
+*"Martial Arts v1.1.0 — trophies restored · N / 44 earned · Ctrl+Alt+M for the list"*.
 That means the hook is active. Nothing else to install: no Python, no launcher, no overlay app.
 
 > If you play in exclusive fullscreen, Windows may draw the popups behind the game.
@@ -71,7 +71,7 @@ Your trophy record stays in `Documents` (delete it too if you want a clean slate
 
 ## Settings (optional)
 
-Create a file **`ME-ACH-RESTORE.ini`** next to `dinput8.dll` (a sample is in [`extras/`](extras/ME-ACH-RESTORE.ini)):
+Create a file **`MartialArts.ini`** next to `dinput8.dll` (a sample is in [`extras/`](extras/MartialArts.ini)):
 
 ```ini
 [Popups]
@@ -235,8 +235,8 @@ On start-up the DLL reads `LocalAchievements.txt` so already-earned trophies don
 Requirements: Windows, **Visual Studio 2019/2022** or **Build Tools** with *Desktop development with C++* (MSVC; the stub uses MSVC inline x86 assembly). Python 3 only if you change the achievement list.
 
 ```bat
-git clone https://github.com/RE4L1/ME-ACH-RESTORE
-cd ME-ACH-RESTORE
+git clone https://github.com/RE4L1/Martial-Arts
+cd Martial-Arts
 build.bat
 ```
 
@@ -253,12 +253,12 @@ build.bat
 ### Repository layout
 
 ```
-src/me_ach_restore.c       the whole mod: proxy, hook, record, popup, list, chime
+src/martial_arts.c          the whole mod: proxy, hook, record, popup, list, chime
 src/achievements_table.h   generated from tools/achievements.json
 src/dinput8.def            export table matching the system dinput8.dll
 tools/achievements.json    44 achievements: id, code, name, description, grade
 tools/gen_table.py         regenerates the header
-extras/ME-ACH-RESTORE.ini  sample settings file
+extras/MartialArts.ini  sample settings file
 build.bat                  finds MSVC and builds dist/dinput8.dll
 ```
 

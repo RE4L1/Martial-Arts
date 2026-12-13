@@ -18,7 +18,7 @@ call "%VCVARS%" >nul 2>nul || exit /b 1
 cd /d "%~dp0"
 if not exist build mkdir build
 if not exist dist mkdir dist
-cl /nologo /O2 /W3 /MT /LD /Fobuild\ src\me_ach_restore.c /Fe:build\dinput8.dll ^
+cl /nologo /O2 /W3 /MT /LD /Fobuild\ src\martial_arts.c /Fe:build\dinput8.dll ^
    /link /DEF:src\dinput8.def /NOLOGO shell32.lib user32.lib gdi32.lib winmm.lib || exit /b 1
 copy /y build\dinput8.dll dist\dinput8.dll >nul
 echo Built dist\dinput8.dll
