@@ -1,0 +1,310 @@
+[
+ {
+  "id": 11,
+  "code": "Complete_Tutorial",
+  "name": "Training Complete",
+  "desc": "Complete the tutorial.",
+  "grade": "bronze"
+ },
+ {
+  "id": 1,
+  "code": "Level_1_Complete",
+  "name": "Chapter 1 Complete",
+  "desc": "Complete chapter 1.",
+  "grade": "bronze"
+ },
+ {
+  "id": 2,
+  "code": "Level_2_Complete",
+  "name": "Chapter 2 Complete",
+  "desc": "Complete chapter 2.",
+  "grade": "bronze"
+ },
+ {
+  "id": 3,
+  "code": "Level_3_Complete",
+  "name": "Chapter 3 Complete",
+  "desc": "Complete chapter 3.",
+  "grade": "bronze"
+ },
+ {
+  "id": 4,
+  "code": "Level_4_Complete",
+  "name": "Chapter 4 Complete",
+  "desc": "Complete chapter 4.",
+  "grade": "bronze"
+ },
+ {
+  "id": 5,
+  "code": "Level_5_Complete",
+  "name": "Chapter 5 Complete",
+  "desc": "Complete chapter 5.",
+  "grade": "bronze"
+ },
+ {
+  "id": 6,
+  "code": "Level_6_Complete",
+  "name": "Chapter 6 Complete",
+  "desc": "Complete chapter 6.",
+  "grade": "bronze"
+ },
+ {
+  "id": 7,
+  "code": "Level_7_Complete",
+  "name": "Chapter 7 Complete",
+  "desc": "Complete chapter 7.",
+  "grade": "bronze"
+ },
+ {
+  "id": 8,
+  "code": "Level_8_Complete",
+  "name": "Chapter 8 Complete",
+  "desc": "Complete chapter 8.",
+  "grade": "bronze"
+ },
+ {
+  "id": 9,
+  "code": "Level_9_Complete",
+  "name": "Chapter 9 Complete",
+  "desc": "Complete chapter 9.",
+  "grade": "silver"
+ },
+ {
+  "id": 26,
+  "code": "Complete_SP",
+  "name": "Story Complete",
+  "desc": "Complete the story.",
+  "grade": "gold"
+ },
+ {
+  "id": 27,
+  "code": "Complete_SP_On_Hard",
+  "name": "Story Complete on Hard",
+  "desc": "Complete the story on hard difficulty.",
+  "grade": "gold"
+ },
+ {
+  "id": 10,
+  "code": "Complete_Time_Trial",
+  "name": "Time Trial",
+  "desc": "Complete a time trial stretch.",
+  "grade": "bronze"
+ },
+ {
+  "id": 12,
+  "code": "Unlock_All_Time_Trial_Stretches",
+  "name": "All Stretches",
+  "desc": "Unlock all time trial stretches.",
+  "grade": "silver"
+ },
+ {
+  "id": 13,
+  "code": "TT_SkillRating_20",
+  "name": "20 Stars",
+  "desc": "Reach a time trial rating of 20 stars.",
+  "grade": "bronze"
+ },
+ {
+  "id": 14,
+  "code": "TT_SkillRating_35",
+  "name": "35 Stars",
+  "desc": "Reach a time trial rating of 35 stars.",
+  "grade": "silver"
+ },
+ {
+  "id": 15,
+  "code": "TT_SkillRating_50",
+  "name": "50 Stars",
+  "desc": "Reach a time trial rating of 50 stars.",
+  "grade": "gold"
+ },
+ {
+  "id": 16,
+  "code": "SpeedRun_1_Complete",
+  "name": "Speedrun: Prologue",
+  "desc": "Complete the prologue speedrun.",
+  "grade": "bronze"
+ },
+ {
+  "id": 17,
+  "code": "SpeedRun_2_Complete",
+  "name": "Speedrun: Chapter 1",
+  "desc": "Complete the chapter 1 speedrun.",
+  "grade": "bronze"
+ },
+ {
+  "id": 18,
+  "code": "SpeedRun_3_Complete",
+  "name": "Speedrun: Chapter 2",
+  "desc": "Complete the chapter 2 speedrun.",
+  "grade": "bronze"
+ },
+ {
+  "id": 19,
+  "code": "SpeedRun_4_Complete",
+  "name": "Speedrun: Chapter 3",
+  "desc": "Complete the chapter 3 speedrun.",
+  "grade": "bronze"
+ },
+ {
+  "id": 20,
+  "code": "SpeedRun_5_Complete",
+  "name": "Speedrun: Chapter 4",
+  "desc": "Complete the chapter 4 speedrun.",
+  "grade": "bronze"
+ },
+ {
+  "id": 21,
+  "code": "SpeedRun_6_Complete",
+  "name": "Speedrun: Chapter 5",
+  "desc": "Complete the chapter 5 speedrun.",
+  "grade": "bronze"
+ },
+ {
+  "id": 22,
+  "code": "SpeedRun_7_Complete",
+  "name": "Speedrun: Chapter 6",
+  "desc": "Complete the chapter 6 speedrun.",
+  "grade": "bronze"
+ },
+ {
+  "id": 23,
+  "code": "SpeedRun_8_Complete",
+  "name": "Speedrun: Chapter 7",
+  "desc": "Complete the chapter 7 speedrun.",
+  "grade": "bronze"
+ },
+ {
+  "id": 24,
+  "code": "SpeedRun_9_Complete",
+  "name": "Speedrun: Chapter 8",
+  "desc": "Complete the chapter 8 speedrun.",
+  "grade": "bronze"
+ },
+ {
+  "id": 25,
+  "code": "SpeedRun_10_Complete",
+  "name": "Speedrun: Chapter 9",
+  "desc": "Complete the chapter 9 speedrun.",
+  "grade": "silver"
+ },
+ {
+  "id": 28,
+  "code": "Beat_Level_Without_Getting_Shot",
+  "name": "Untouched",
+  "desc": "Complete a chapter without getting shot.",
+  "grade": "silver"
+ },
+ {
+  "id": 29,
+  "code": "Beat_Level_Without_Heavy_Landing",
+  "name": "Soft Landings",
+  "desc": "Complete a chapter without a heavy landing.",
+  "grade": "silver"
+ },
+ {
+  "id": 30,
+  "code": "Beat_Level_Without_Shooting",
+  "name": "Unarmed",
+  "desc": "Complete a chapter without shooting anyone.",
+  "grade": "silver"
+ },
+ {
+  "id": 31,
+  "code": "Beat_Game_Without_Bullet_Hurting",
+  "name": "Pacifist Run",
+  "desc": "Complete the story without any bullet of yours hurting anyone.",
+  "grade": "gold"
+ },
+ {
+  "id": 32,
+  "code": "Full_Momentum_For_X_Seconds",
+  "name": "Running Man",
+  "desc": "Keep maximum momentum for 30 seconds.",
+  "grade": "bronze"
+ },
+ {
+  "id": 33,
+  "code": "Perform_Air_Melee_Kill",
+  "name": "Martial Arts",
+  "desc": "Perform an air melee kill.",
+  "grade": "bronze"
+ },
+ {
+  "id": 34,
+  "code": "Perform_X_Disarms",
+  "name": "Mine",
+  "desc": "Disarm 15 enemies.",
+  "grade": "bronze"
+ },
+ {
+  "id": 35,
+  "code": "Perform_X_Melee_Kills",
+  "name": "Tango Down",
+  "desc": "Perform 20 melee kills.",
+  "grade": "bronze"
+ },
+ {
+  "id": 36,
+  "code": "180_Taunt",
+  "name": "Taunt",
+  "desc": "Perform a 180 taunt.",
+  "grade": "bronze"
+ },
+ {
+  "id": 37,
+  "code": "Land_On_Enemy_Head",
+  "name": "Hey, It's-a-me!",
+  "desc": "Land on an enemy's head.",
+  "grade": "bronze"
+ },
+ {
+  "id": 38,
+  "code": "StringJumpCoilSlide",
+  "name": "Move String: Jump, Coil, Slide",
+  "desc": "Chain a jump, coil and slide.",
+  "grade": "bronze"
+ },
+ {
+  "id": 39,
+  "code": "StringWallrunJumpSV",
+  "name": "Move String: Wallrun, Jump, Speed Vault",
+  "desc": "Chain a wallrun, jump and speed vault.",
+  "grade": "bronze"
+ },
+ {
+  "id": 40,
+  "code": "StringWallrun90JumpWC180Jump",
+  "name": "Move String: Wallrun 90, Wall Climb 180",
+  "desc": "Chain a wallrun, 90 jump, wall climb and 180 jump.",
+  "grade": "bronze"
+ },
+ {
+  "id": 41,
+  "code": "StringWallrunJumpCoilSkillroll",
+  "name": "Move String: Wallrun, Coil, Skill Roll",
+  "desc": "Chain a wallrun, jump, coil and skill roll.",
+  "grade": "bronze"
+ },
+ {
+  "id": 44,
+  "code": "X_PackagesFound",
+  "name": "Bag Collector",
+  "desc": "Find 11 hidden bags.",
+  "grade": "bronze"
+ },
+ {
+  "id": 43,
+  "code": "AllPackagesInLevelFound",
+  "name": "Chapter Bags",
+  "desc": "Find all hidden bags in a chapter.",
+  "grade": "silver"
+ },
+ {
+  "id": 42,
+  "code": "All_PackagesFound",
+  "name": "All Bags",
+  "desc": "Find all hidden bags.",
+  "grade": "gold"
+ }
+]
